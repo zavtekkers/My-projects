@@ -72,11 +72,11 @@ test("setup on an empty workbook creates four tabs with exact headers", () => {
   const io = makeFakeSheet({});
   script.setupWith(io);
   assert.deepEqual(Object.keys(io.tabs).sort(), ["Clients", "Log", "Services", "Settings"]);
-  assert.deepEqual(io.tabs.Log, [LOG_COLUMNS]);
-  assert.deepEqual(io.tabs.Clients[0], ["Client", "Name on Documents", "Statement Code", "Address", "City", "Phone", "Email",
+  assert.deepEqual(plain(io.tabs.Log), [LOG_COLUMNS]);
+  assert.deepEqual(plain(io.tabs.Clients[0]), ["Client", "Name on Documents", "Statement Code", "Address", "City", "Phone", "Email",
     "Usual Day", "Mow Price", "Fall Price", "Fall Start", "Minutes per Visit", "Status", "Opening Balance", "Notes"]);
-  assert.deepEqual(io.tabs.Services[0], ["Service", "Category", "Price Type", "Standard Price", "Hourly Rate"]);
-  assert.deepEqual(io.tabs.Settings[0], ["Setting", "Value"]);
+  assert.deepEqual(plain(io.tabs.Services[0]), ["Service", "Category", "Price Type", "Standard Price", "Hourly Rate"]);
+  assert.deepEqual(plain(io.tabs.Settings[0]), ["Setting", "Value"]);
 });
 test("setup on a workbook with data changes nothing", () => {
   const io = fresh();
