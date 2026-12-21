@@ -1,0 +1,10 @@
+{
+  "name": "zavtek-job-log",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.js",
+    "test": "node --test --test-concurrency=1 tests/unit/*.test.js tests/e2e/*.test.js"
+  }
+}
