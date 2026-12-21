@@ -247,6 +247,25 @@ the unpaid part is not due until the client pays (as with Merrie in 2026).
    equipment fee applies to projects and to the hourly mowing comparison only,
    not to extra hours.
 
+## Statement layout (from Jonathan's 2026 samples, received Dec 21)
+
+The four sample invoices use four layouts and three numbering styles. The app
+uses one: the layout of invoice ST-0826 (navy header band, gold rule, BILL TO
+on the left, number, date, period and terms on the right, a table of
+description, qty, rate and amount, total due, payment block, navy footer).
+
+- Weekly visits are grouped into one line per price, for example "Weekly lawn
+  mowing, weeks of May 4 through Jul 27", qty 13, rate $75.00. Other entries
+  get one line each with the date in the description.
+- Lines for previous balance and payments received sit above the total when
+  they are not zero.
+- Payment block and footer text come from Settings (Zelle name and number,
+  check payee, optional cash discount and card fee lines).
+- The samples contain em dashes, two cases of overlapping text, and one
+  service period with the wrong year. The app's layout is tested against
+  overlap, and dates come from the Log, so none of these can recur.
+- Colors live in one place. Start with the samples' navy and gold.
+
 ## Wording rule
 
 No em dash or en dash in statements, messages, PDF file names, or any text a
