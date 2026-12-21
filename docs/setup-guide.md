@@ -30,7 +30,7 @@ You do this once. It takes about ten minutes. Do it on a computer, not the phone
 
 ## Part 4: Put the app on the iPhone
 
-14. On the iPhone, open **Safari** and go to the app's address.
+14. On the iPhone, open **Safari** and go to `https://zavtek-joblog.netlify.app`. It must be Safari, not Chrome, or the home screen version will not work offline.
 15. Tap the **Share** button, then **Add to Home Screen**, then **Add**.
 16. Open **Job Log** from the home screen.
 17. Paste the Web app URL, type the passcode, and tap **Connect**. Your client list appears.
