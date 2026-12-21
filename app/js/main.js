@@ -237,5 +237,19 @@ async function start() {
   if (api) { await sync(); refreshWorkbookData(); }
 }
 
+/* ---------- Coming back, and working with no signal ---------- */
+
+async function comeBack() {
+  if (!api) return;
+  await sync();
+  refreshWorkbookData();
+}
+window.addEventListener("online", comeBack);
+window.addEventListener("offline", () => { s.offline = true; drawChrome(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") comeBack(); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+// Ask the phone not to clear this app's storage when space runs low.
+navigator.storage?.persist?.().catch(() => {});
+
 export const _app = { state: s, sync, refreshWorkbookData, draw: drawBackground };
 start();
