@@ -1,6 +1,6 @@
 # ZAVTEK Job Log: design
 
-Date: 2026-12-21. Status: waiting for Jonathan's approval.
+Date: 2026-12-21. Status: Phase 1 (the log) approved by Jonathan on Dec 21. Later phases not yet approved.
 
 ## Why
 
@@ -56,6 +56,31 @@ Sheets workbook.
 
 The choice of how to build it was left to the builder by Jonathan. Option 1 is
 the builder's call.
+
+## Phases (changed Dec 21 at Jonathan's request: log first)
+
+**Phase 1, the log. Approved.**
+
+- The 2027 workbook with Clients, Services, Settings, Log and README tabs.
+- The helper script: hand over Clients, Services and Settings; append entries
+  to Log with duplicate protection.
+- The Log screen: today's usual stops, client search, client card, entry form,
+  "Worked for dad" entry.
+- Offline saving, sync, and the waiting-to-sync count.
+- A Recent list showing the last entries and whether each reached the
+  workbook.
+- Dad's share (50/50 and hourly) worked out and stored on every priced entry.
+- Projects and anything with no standard price are saved without a price.
+  Until Phase 2 they are priced by typing into the Log tab.
+- Published and installed on the iPhone, with the guided walkthrough.
+
+**Phase 2:** Unbilled screen, Needs pricing, editing and voiding entries.
+**Phase 3:** Statements and PDF, Payments tab.
+**Phase 4:** Dad screen, Settlement tab, Dad Payments tab.
+
+Each later phase gets its own approval and its own plan. Phase 1 must not
+block them: Log columns for statement number, void and dad amounts exist from
+the start.
 
 ## The pieces
 
