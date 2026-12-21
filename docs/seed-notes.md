@@ -15,10 +15,11 @@ Collected from Jonathan on Dec 21, 2026. Not yet written to any workbook.
 | Merrie | 35 | typed (corrected from 30) |
 | Chad (leaf visit) | 60 | typed |
 | Jeremy (leaf visit) | 60 | typed |
-| Ashish | not given yet | |
+| Ashish | 35 | typed ("30, 35"; using 35). Inactive; may not return |
 
 ## Other facts
 
 - Kaley Schur is in Highland Park. The Lake Bluff on her old invoice was wrong.
-- Usual day per client: not given yet (Jill Shapiro and Ashish are Thursday, Chad and Jeremy Tuesday, per v5-3 notes).
+- Usual day (typed Dec 21): Liz Tue, Kaley Schur Wed, Jill Shapiro Thu, Joey Wed, Greg Wed, Stephanie Tue, Merrie Tue.
+  From v5-3 notes, not reconfirmed: Ashish Thu, Chad Tue, Jeremy Tue.
 - Leaf-visit minutes for the weekly mowing clients: not given.
