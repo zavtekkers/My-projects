@@ -2,10 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { round2, visitPrice, dadMowShares, dadHourlyShare, myPayFromDad } from "../../app/js/money.js";
 
-export const S = {
-  dadProjectRate: 40, dadEquipmentPct: 0.15, dadMowRate: 35, dadEquipmentOnMyLawns: true,
-  myRateDadMowing: 35, myRateDadProjects: 40, wasteCostPerYard: 30, mowSplit: 0.5, mowMethod: "5050",
-};
+import { S } from "../support/fixtures.js";
 const liz = { mowPrice: 60, fallPrice: 100, fallStart: "2027-11-01" };
 
 test("round2", () => { assert.equal(round2(14.5833), 14.58); assert.equal(round2(1.005), 1.01); });
