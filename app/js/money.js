@@ -7,17 +7,17 @@ export function round2(n) {
 
 /**
  * Price of a weekly visit on a given date.
- * The fall price applies from the client's fall start date,
- * or from October 1 of the entry's year when no date is set.
+ * The fall price applies from the month and day of the client's fall start,
+ * or from October 1 when none is set, through the end of that year.
  * Returns null when the client has no price.
  */
 export function visitPrice(client, dateISO) {
   const regular = client.mowPrice ?? null;
   const fall = client.fallPrice ?? null;
   if (fall !== null) {
-    const start = client.fallStart || `${dateISO.slice(0, 4)}-10-01`;
-    const sameYear = start.slice(0, 4) === dateISO.slice(0, 4);
-    if (sameYear && dateISO >= start) return fall;
+    // Only the month and day of the fall start matter, so last year's date keeps working.
+    const start = `${dateISO.slice(0, 4)}-${client.fallStart ? client.fallStart.slice(5) : "10-01"}`;
+    if (dateISO >= start) return fall;
   }
   return regular;
 }

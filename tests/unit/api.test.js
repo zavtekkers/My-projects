@@ -67,3 +67,11 @@ test("rows with no client name are ignored", () => {
   const r = raw(); r.clients.push({ Client: "", Notes: "stray note" });
   assert.equal(parseBootstrap(r).clients.length, 5);
 });
+test("a request that hangs is given up on and counted as offline", async () => {
+  let signal;
+  const hang = (url, init) => new Promise((_, reject) => { signal = init.signal; if (signal) signal.addEventListener("abort", () => reject(new Error("aborted"))); });
+  const slow = makeApi({ url: "https://script.example/exec", passcode: "x", fetchFn: hang, timeoutMs: 30 });
+  const result = await Promise.race([code(slow.bootstrap()), new Promise((r) => setTimeout(() => r("still hanging"), 500))]);
+  assert.equal(result, "offline");
+  assert.equal(signal.aborted, true);
+});

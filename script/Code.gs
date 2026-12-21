@@ -36,6 +36,14 @@ function isBlankRow_(row) {
   return true;
 }
 
+/**
+ * Google Sheets treats text starting with = + - or @ as a formula.
+ * A leading apostrophe makes Sheets keep it as the plain text that was typed.
+ */
+function plainText_(v) {
+  return typeof v === "string" && /^[=+\-@]/.test(v) ? "'" + v : v;
+}
+
 /** Rows with a header row become a list of objects keyed by header text. */
 function toObjects_(rows, io) {
   if (!rows || rows.length < 2) return [];
@@ -87,7 +95,9 @@ function append_(rows, io) {
       var id = String(rows[j][0]);
       if (seen[id]) { duplicates.push(id); continue; }
       seen[id] = true;
-      fresh.push(rows[j]);
+      var clean = [];
+      for (var k = 0; k < rows[j].length; k++) clean.push(plainText_(rows[j][k]));
+      fresh.push(clean);
       written.push(id);
     }
     if (fresh.length) io.appendRows("Log", fresh);
@@ -134,7 +144,11 @@ function realIo_() {
     },
     appendRows: function (name, rows) {
       var sheet = book.getSheetByName(name);
-      sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
+      var first = sheet.getLastRow() + 1;
+      var short = first + rows.length - 1 - sheet.getMaxRows();
+      if (short > 0) sheet.insertRowsAfter(sheet.getMaxRows(), short); // grow the tab when it is full
+      sheet.getRange(first, 1, rows.length, rows[0].length).setValues(rows);
+      SpreadsheetApp.flush(); // make sure the rows are written before the lock is released
     },
     formatDate: function (d) {
       return Utilities.formatDate(d, book.getSpreadsheetTimeZone(), "yyyy-MM-dd");

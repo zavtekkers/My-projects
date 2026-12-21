@@ -142,6 +142,8 @@ test("undo within the window removes the entry everywhere", async () => {
   await setup(page, app.url, script.url);
   await tid(page, "today-stop").first().click();
   await tid(page, "save").click();
+  await tid(page, "saved-banner").waitFor();
+  await page.clock.fastForward(1500); // Undo ignores taps in the first second, so a double tap on Save cannot hit it
   await tid(page, "undo").click();
   await page.clock.fastForward(7000);
   await new Promise((r) => setTimeout(r, 400));
@@ -188,6 +190,15 @@ test("yesterday writes yesterday's date, and a future date is refused", async ()
   await tid(page, "today-stop").first().click();
   await tid(page, "date-pick").fill("2027-06-09");
   assert.equal(await tid(page, "save").isDisabled(), true);
+  assert.equal(await tid(page, "date-today").getAttribute("aria-pressed"), "false");
+  await tid(page, "date-warning").waitFor();
+  await tid(page, "date-pick").fill("2027-06-05");
+  assert.equal(await tid(page, "save").isDisabled(), false);
+  assert.equal(await tid(page, "date-warning").isVisible(), false);
+  await tid(page, "save").click();
+  await pastUndo(page);
+  await rowsAre(2);
+  assert.equal(rows()[1].date, "2027-06-05");
 });
 
 test("a second visit on the same date asks first", async () => {
@@ -247,4 +258,81 @@ test("on an iPad the client card opens beside the list", async () => {
   await tid(page, "today-stop").first().click();
   assert.equal(await tid(page, "client-card").isVisible(), true);
   assert.equal(await tid(page, "today-stop").first().isVisible(), true);
+});
+
+test("two fast taps on the right side of Save keep the entry", async () => {
+  await setup(page, app.url, script.url);
+  await tid(page, "today-stop").first().click();
+  const box = await tid(page, "save").boundingBox();
+  const x = box.x + box.width - 50, y = box.y + box.height / 2;
+  await page.touchscreen.tap(x, y);
+  await new Promise((r) => setTimeout(r, 250));
+  await page.touchscreen.tap(x, y);
+  await new Promise((r) => setTimeout(r, 250));
+  await page.touchscreen.tap(x, y - 10);
+  await pastUndo(page);
+  await rowsAre(1);
+  assert.equal((await texts("recent-row")).length, 1);
+});
+
+test("a phone without randomUUID still saves", async () => {
+  await page.addInitScript(() => { crypto.randomUUID = undefined; });
+  await setup(page, app.url, script.url);
+  await tid(page, "today-stop").first().click();
+  await tid(page, "save").click();
+  await pastUndo(page);
+  await rowsAre(1);
+  assert.match(rows()[0].id, /^[0-9a-f-]{36}$/);
+});
+
+test("if the phone refuses to store an entry it says so and Save works again", async () => {
+  await setup(page, app.url, script.url);
+  await tid(page, "today-stop").first().click();
+  await page.evaluate(() => { window.__put = IDBObjectStore.prototype.put; IDBObjectStore.prototype.put = function () { throw new Error("disk full"); }; });
+  await tid(page, "save").click();
+  await tid(page, "error-banner").waitFor();
+  assert.match(await tid(page, "error-banner").innerText(), /Not saved/);
+  assert.equal(await tid(page, "save").isDisabled(), false);
+  await page.evaluate(() => { IDBObjectStore.prototype.put = window.__put; });
+  await tid(page, "save").click();
+  await pastUndo(page);
+  await rowsAre(1);
+  assert.equal(await tid(page, "error-banner").isVisible(), false);
+});
+
+test("typing in search is not interrupted when a sync finishes", async () => {
+  await setup(page, app.url, script.url);
+  await tid(page, "today-stop").first().click();
+  await tid(page, "save").click();
+  await tid(page, "saved-banner").waitFor();
+  await tid(page, "client-search").click();
+  await page.keyboard.type("Gr");
+  await page.clock.fastForward(7000);
+  await rowsAre(1);
+  await until(async () => (await tid(page, "waiting-count").innerText()).includes("All synced"), "all synced");
+  await page.keyboard.type("eg");
+  assert.equal(await tid(page, "client-search").inputValue(), "Greg");
+  assert.match((await texts("search-result")).join("|"), /Greg/);
+});
+
+test("a card left open past midnight saves the new day's date", async () => {
+  await setup(page, app.url, script.url);
+  await tid(page, "today-stop").first().click();
+  await page.clock.fastForward("24:00:00");
+  await tid(page, "save").click();
+  await pastUndo(page);
+  await rowsAre(1);
+  assert.equal(rows()[0].date, "2027-06-08");
+});
+
+test("a workbook that suddenly sends no clients does not wipe the list on the phone", async () => {
+  await setup(page, app.url, script.url);
+  await tid(page, "today-stop").first().waitFor();
+  script.sheet.tabs.Clients.length = 1; // only the header row is left
+  await page.reload();
+  await tid(page, "error-banner").waitFor();
+  assert.match(await tid(page, "error-banner").innerText(), /no clients/i);
+  assert.equal((await texts("today-stop")).length, 2);
+  await page.reload();
+  await tid(page, "today-stop").first().waitFor();
 });

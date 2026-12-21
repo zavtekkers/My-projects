@@ -84,3 +84,12 @@ test("setup on a workbook with data changes nothing", () => {
   script.setupWith(io);
   assert.deepEqual(plain(io.tabs), before);
 });
+test("text that would turn into a formula is stored as plain text", () => {
+  const io = fresh();
+  const r1 = row("a"); r1[20] = "+2 bags mulch"; r1[5] = "=Liz"; r1[9] = -25;
+  const r2 = row("b"); r2[20] = "Gate code 4411"; r2[6] = "@home visit"; r2[20 - 14] = "@home visit";
+  ask(io, { action: "append", rows: [r1, r2] });
+  assert.deepEqual([io.tabs.Log[1][20], io.tabs.Log[1][5], io.tabs.Log[1][9]], ["'+2 bags mulch", "'=Liz", -25]);
+  assert.deepEqual([io.tabs.Log[2][20], io.tabs.Log[2][6]], ["Gate code 4411", "'@home visit"]);
+  assert.equal(io.tabs.Log[1][0], "a");
+});

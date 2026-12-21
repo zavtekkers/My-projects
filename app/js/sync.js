@@ -24,9 +24,13 @@ async function run({ store, api }) {
   return { sent, waiting: waiting.length - sent, error };
 }
 
-/** Never throws. Returns { sent, waiting, error }. A second call while one is running joins it. */
+/**
+ * Never throws. Returns { sent, waiting, error }.
+ * A call made while a sync is running waits for it, then runs again,
+ * so rows saved in the meantime are not left behind.
+ */
 export function syncNow({ store, api }) {
-  if (running.has(store)) return running.get(store);
+  if (running.has(store)) return running.get(store).then(() => syncNow({ store, api }));
   const p = run({ store, api }).catch(() => ({ sent: 0, waiting: -1, error: "bad_reply" })).finally(() => running.delete(store));
   running.set(store, p);
   return p;

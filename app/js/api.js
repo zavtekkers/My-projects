@@ -81,11 +81,15 @@ export function parseBootstrap(raw) {
 }
 
 /** A connection to the helper script. Every call rejects with err.code of bad_passcode, offline or bad_reply. */
-export function makeApi({ url, passcode, fetchFn = (...a) => fetch(...a) }) {
+export function makeApi({ url, passcode, fetchFn = (...a) => fetch(...a), timeoutMs = 30000 }) {
   async function call(payload) {
     let res;
+    // Give up on a request that hangs, so one bad connection cannot block every later sync.
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), timeoutMs);
     try {
       res = await fetchFn(url, {
+        signal: abort.signal,
         method: "POST",
         // text/plain keeps this a "simple" request, which is all the script can answer.
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -93,11 +97,14 @@ export function makeApi({ url, passcode, fetchFn = (...a) => fetch(...a) }) {
         redirect: "follow",
       });
     } catch {
+      clearTimeout(timer);
       throw fail("offline");
     }
-    if (!res.ok) throw fail("bad_reply");
+    let body;
+    try { body = res.ok ? await res.text() : null; } catch { body = null; } finally { clearTimeout(timer); }
+    if (body === null) throw fail(res.ok ? "offline" : "bad_reply");
     let data;
-    try { data = JSON.parse(await res.text()); } catch { throw fail("bad_reply"); }
+    try { data = JSON.parse(body); } catch { throw fail("bad_reply"); }
     if (!data || typeof data !== "object") throw fail("bad_reply");
     if (data.ok !== true) throw fail(data.error === "bad_passcode" ? "bad_passcode" : "bad_reply");
     return data;

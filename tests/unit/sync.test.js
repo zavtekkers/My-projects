@@ -73,3 +73,14 @@ test("rows saved together keep the order they were built in", async () => {
   await syncNow({ store, api });
   assert.deepEqual(sent, ["zz", "aa", "mm"]);
 });
+test("a row added while a sync is running is sent by the sync that joined it", async () => {
+  const store = fakeStore([mkRow("a", 1)]);
+  const sent = [];
+  const api = { append: async (batch) => { await new Promise((r) => setTimeout(r, 20)); sent.push(...batch.map((r) => r.id)); return { written: batch.map((r) => r.id), duplicates: [] }; } };
+  const first = syncNow({ store, api });
+  store.rows.push({ ...mkRow("b", 2), synced: false });
+  const second = syncNow({ store, api });
+  await Promise.all([first, second]);
+  assert.deepEqual(sent, ["a", "b"]);
+  assert.equal((await second).waiting, 0);
+});

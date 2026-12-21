@@ -26,3 +26,7 @@ test("rounds to cents", () =>
 
 test("dad hourly share", () => { assert.equal(dadHourlyShare(1.5, S), 60); assert.equal(dadHourlyShare(null, S), 0); });
 test("my pay from dad", () => { assert.equal(myPayFromDad("Mowing", 4, S), 140); assert.equal(myPayFromDad("Project", 4, S), 160); });
+test("a fall start date left over from last year still applies by month and day", () => {
+  assert.equal(visitPrice(liz, "2028-11-05"), 100);
+  assert.equal(visitPrice(liz, "2028-10-20"), 60);
+});

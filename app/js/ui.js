@@ -58,7 +58,8 @@ export function renderHeader(node, s, on) {
 }
 
 export function renderAlerts(node, s) {
-  replace(node, s.error && h("div", { class: "alert", tid: "error-banner", role: "alert" }, s.error));
+  const message = s.saveProblem || s.error || s.dataProblem;
+  replace(node, message && h("div", { class: "alert", tid: "error-banner", role: "alert" }, message));
 }
 
 /* ---------- Setup ---------- */
@@ -148,10 +149,10 @@ function numberField(label, tid, value, oninput, { step = "0.25", suffix = "" } 
 function dateButtons(f, s, on) {
   return h("div", { class: "field" }, h("span", { class: "label" }, "Date"),
     h("div", { class: "chips" },
-      toggle("Today", f.dateISO === s.today, "date-today", () => on.setDate(s.today)),
-      toggle("Yesterday", f.dateISO === s.yesterday, "date-yesterday", () => on.setDate(s.yesterday)),
-      h("input", { tid: "date-pick", type: "date", max: s.today, value: f.dateISO, "aria-label": "Pick a date", onchange: (e) => on.setDate(e.target.value), oninput: (e) => on.setDate(e.target.value, { quiet: true }) })),
-    f.dateISO > s.today ? h("p", { class: "warn", tid: "date-warning" }, "That date has not happened yet.") : null);
+      toggle("Today", f.dateISO === s.today, "date-today", () => on.setDate(s.today, { choice: "today" })),
+      toggle("Yesterday", f.dateISO === s.yesterday, "date-yesterday", () => on.setDate(s.yesterday, { choice: "yesterday" })),
+      h("input", { tid: "date-pick", type: "date", max: s.today, value: f.dateISO, "aria-label": "Pick a date", onchange: (e) => on.setDate(e.target.value, { quiet: true }), oninput: (e) => on.setDate(e.target.value, { quiet: true }) })),
+    h("p", { class: "warn", tid: "date-warning", hidden: !(f.dateISO > s.today) }, "That date has not happened yet."));
 }
 function saveBar(s, on, label) {
   return h("div", { class: "savebar" },
