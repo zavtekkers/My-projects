@@ -1,6 +1,6 @@
 # Seed notes for the ZAVTEK 2027 workbook
 
-Collected from Jonathan on Dec 21, 2026. Not yet written to any workbook.
+Collected from Jonathan on Dec 21, 2026. Written to the ZAVTEK 2027 workbook the same day.
 
 ## Dad's minutes per visit (his time on the lawn, normal visit)
 
@@ -23,3 +23,12 @@ Collected from Jonathan on Dec 21, 2026. Not yet written to any workbook.
 - Usual day (typed Dec 21): Liz Tue, Kaley Schur Wed, Jill Shapiro Thu, Joey Wed, Greg Wed, Stephanie Tue, Merrie Tue.
   From v5-3 notes, not reconfirmed: Ashish Thu, Chad Tue, Jeremy Tue.
 - Leaf-visit minutes for the weekly mowing clients: not given.
+
+## Choices made while filling the workbook (for Jonathan to confirm)
+
+- Chad and Jeremy are set to "Projects only" with no usual day, so they stay off the Tuesday list until fall leaf visits start. Their $110 and $130 visit prices are kept.
+- Time zone of the workbook is America/Chicago (v5-3 was on Los Angeles time).
+- Name on Documents: Stefanie, Charmaine Manilay, Dan (for Dan in Bannockburn). All others match the client name, including "Laura/Rick" and "Jill Gurnee".
+- Statement codes: LZ KA JS AS JY BR LR GK GR JN ST MS MA HW TM PT SV MC JG TY DV CH JH DW BB CM MT DB.
+- Log tab: the id, visit_id, created_at, date and statement_no columns are formatted as plain text so Sheets cannot turn them into dates or numbers.
+- Settings tab has a third column, "What it means". The app ignores it.

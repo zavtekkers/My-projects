@@ -367,14 +367,14 @@ This task changes Jonathan's Google Drive. **Ask him before creating the file.**
 - Create: `docs/setup-guide.md`
 - Creates in Google Drive: a spreadsheet named `ZAVTEK 2027`
 
-- [ ] **Step 1: With Jonathan's go-ahead, create `ZAVTEK 2027`** with tabs README, Clients, Services, Settings, Log and the exact headers from Task 3.
-- [ ] **Step 2: Seed Clients** from the `Clients` tab of `ZAVTEK_v5-3` (ID `10h0HYeGKTAG_of-v399gKH1_jG_fL0wvs4c-c7gcYdc`). Skip Kevin Stein. Name on Documents is "Stefanie" for Stephanie, otherwise the client name. Statement codes: GR Greg, KA Kaley Schur, MS Merrie, JH Jeremy, ST Stephanie; two unique letters for the rest. Opening Balance: Liz 550, Kaley Schur 755, Greg 1005, Merrie 3520, Chad 440, others 0, each to be confirmed by Jonathan. Leave Usual Day and Minutes per Visit blank where unknown. Fall Start dates move to 2027. Kaley's city stays as in the workbook until Jonathan says which is right.
-- [ ] **Step 3: Seed Services:** Weekly visit (client); Monthly bed weed control (flat, 80); Monthly bed maintenance (flat, 100); Weeding and general labor (hourly, 60); Cleanup and mulch labor (hourly, 65); Trimming and pruning (hourly, 70); Planting and sod labor (hourly, 75); Project / quote (quote). Category column marks the four hourly rates "estimate, edit me".
-- [ ] **Step 4: Seed Settings** with the values in Global Constraints, using these labels: Dad project rate, Dad equipment fee, Dad mow rate, Dad equipment on my lawns, My rate on dad's mowing, My rate on dad's projects, Waste cost per yard, Mow split, Mow method, Signature.
-- [ ] **Step 5: Write the README tab** in plain words: what each tab is, which cells Jonathan may edit, and that the Log tab is written by the app.
-- [ ] **Step 6: Read every tab back** and compare to the seed values. Confirm no cell in the workbook contains U+2014 or U+2013.
-- [ ] **Step 7: Write `docs/setup-guide.md`:** numbered steps with the exact menu names for opening Extensions, Apps Script; pasting `Code.gs`; running `setup` and `setPasscode`; Deploy, New deployment, Web app, Execute as Me, Access Anyone; copying the web app address; and what the Google permission warning means.
-- [ ] **Step 8: Commit** `docs/setup-guide.md`, message "Add setup guide".
+- [x] **Step 1: With Jonathan's go-ahead, create `ZAVTEK 2027`** with tabs README, Clients, Services, Settings, Log and the exact headers from Task 3.
+- [x] **Step 2: Seed Clients** from the `Clients` tab of `ZAVTEK_v5-3` (ID `10h0HYeGKTAG_of-v399gKH1_jG_fL0wvs4c-c7gcYdc`). Skip Kevin Stein. Name on Documents is "Stefanie" for Stephanie, otherwise the client name. Statement codes: GR Greg, KA Kaley Schur, MS Merrie, JH Jeremy, ST Stephanie; two unique letters for the rest. Opening Balance: Liz 550, Kaley Schur 755, Greg 1005, Merrie 3520, Chad 440, others 0, each to be confirmed by Jonathan. Leave Usual Day and Minutes per Visit blank where unknown. Fall Start dates move to 2027. Kaley's city stays as in the workbook until Jonathan says which is right.
+- [x] **Step 3: Seed Services:** Weekly visit (client); Monthly bed weed control (flat, 80); Monthly bed maintenance (flat, 100); Weeding and general labor (hourly, 60); Cleanup and mulch labor (hourly, 65); Trimming and pruning (hourly, 70); Planting and sod labor (hourly, 75); Project / quote (quote). Category column marks the four hourly rates "estimate, edit me".
+- [x] **Step 4: Seed Settings** with the values in Global Constraints, using these labels: Dad project rate, Dad equipment fee, Dad mow rate, Dad equipment on my lawns, My rate on dad's mowing, My rate on dad's projects, Waste cost per yard, Mow split, Mow method, Signature.
+- [x] **Step 5: Write the README tab** in plain words: what each tab is, which cells Jonathan may edit, and that the Log tab is written by the app.
+- [x] **Step 6: Read every tab back** and compare to the seed values. Confirm no cell in the workbook contains U+2014 or U+2013.
+- [x] **Step 7: Write `docs/setup-guide.md`:** numbered steps with the exact menu names for opening Extensions, Apps Script; pasting `Code.gs`; running `setup` and `setPasscode`; Deploy, New deployment, Web app, Execute as Me, Access Anyone; copying the web app address; and what the Google permission warning means.
+- [x] **Step 8: Commit** `docs/setup-guide.md`, message "Add setup guide".
 
 ---
 

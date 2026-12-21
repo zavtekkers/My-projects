@@ -16,7 +16,7 @@ You do this once. It takes about ten minutes. Do it on a computer, not the phone
 7. Choose **ZAVTEK**, then **Set up tabs**.
    - The first time, Google asks for permission. Click **Continue**, pick your Google account, then **Advanced**, then **Go to (project name)**, then **Allow**.
    - Why the warning: Google shows it for every script it has not reviewed, including ones you wrote yourself. This script only reads and writes this one workbook.
-   - Choose **ZAVTEK**, then **Set up tabs** again. It says which tabs it created, or that nothing changed.
+   - Choose **ZAVTEK**, then **Set up tabs** again. The five tabs were already made for you on Dec 21, 2026, so it should say: `All tabs are already here. Nothing changed.` If it says it created a tab, stop and tell me, because that means a tab was renamed.
 8. Choose **ZAVTEK**, then **Set passcode**. Type a passcode of at least 8 characters and click OK. Write it down. The phone needs it once.
 
 ## Part 3: Give the helper a web address
@@ -41,4 +41,4 @@ Deploy, then **Manage deployments**, the pencil icon, **Version: New version**, 
 
 ## Verified on
 
-Not yet verified on a real iPhone or a real workbook. See the walkthrough list in the Phase 1 plan, Task 8.
+The ZAVTEK 2027 workbook was created and filled on Dec 21, 2026, and every tab was read back and compared. The helper script has not yet run inside it, and nothing has been tried on a real iPhone. See the walkthrough list in the Phase 1 plan, Task 8.
