@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F1C2E">
+  <title>ZAVTEK Job Log</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header id="hdr" class="hdr"></header>
+  <div id="alerts"></div>
+  <main id="panes" class="panes" data-view="loading">
+    <section id="list" class="pane pane-list" aria-label="Today"></section>
+    <section id="card" class="pane pane-card" aria-label="Entry"></section>
+  </main>
+  <div id="toast" aria-live="polite"></div>
+  <div id="dialog"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

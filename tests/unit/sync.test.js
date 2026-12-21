@@ -65,3 +65,11 @@ test("two syncs started together send each row once", async () => {
   await Promise.all([syncNow({ store, api }), syncNow({ store, api })]);
   assert.equal(calls, 1);
 });
+test("rows saved together keep the order they were built in", async () => {
+  const same = "2027-06-07T10:00:00.000Z";
+  const store = fakeStore([{ ...mkRow("zz"), created_at: same, seq: 0 }, { ...mkRow("aa"), created_at: same, seq: 1 }, { ...mkRow("mm"), created_at: same, seq: 2 }].reverse());
+  let sent;
+  const api = { append: async (batch) => { sent = batch.map((r) => r.id); return { written: sent, duplicates: [] }; } };
+  await syncNow({ store, api });
+  assert.deepEqual(sent, ["zz", "aa", "mm"]);
+});

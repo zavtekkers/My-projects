@@ -5,7 +5,7 @@ const BATCH = 50;
 const running = new WeakMap(); // one sync at a time per store
 
 async function run({ store, api }) {
-  const waiting = (await store.listWaiting()).slice().sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+  const waiting = (await store.listWaiting()).slice().sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)) || (a.seq ?? 0) - (b.seq ?? 0));
   let sent = 0;
   let error = null;
   for (let i = 0; i < waiting.length; i += BATCH) {
